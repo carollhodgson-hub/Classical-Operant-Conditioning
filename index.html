@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classical & Operant Conditioning Interactive Guide</title>
+  <style>
+    :root {
+      --navy: #1f3556;
+      --blue: #5d8fc9;
+      --sky: #dcecff;
+      --mint: #dff7ef;
+      --peach: #fff0df;
+      --lavender: #efe8ff;
+      --rose: #ffe8ef;
+      --gold: #f6c65b;
+      --green: #2f7d59;
+      --red: #a63d40;
+      --ink: #243041;
+      --soft: #f7f9fc;
+      --white: #ffffff;
+      --shadow: 0 10px 24px rgba(31, 53, 86, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(246,198,91,.25), transparent 30%),
+        radial-gradient(circle at top right, rgba(93,143,201,.28), transparent 32%),
+        linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+      line-height: 1.6;
+    }
+
+    a { color: var(--navy); }
+
+    .page {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy), #365f91);
+      color: white;
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.05;
+    }
+
+    .hero p {
+      max-width: 800px;
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.35);
+      color: white;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-weight: 700;
+      font-size: .92rem;
+    }
+
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      margin: 18px 0;
+      background: rgba(255,255,255,.94);
+      border: 1px solid #dbe5f2;
+      border-radius: 999px;
+      padding: 8px;
+      box-shadow: 0 6px 16px rgba(31, 53, 86, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .sticky-nav a {
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    .sticky-nav a:hover,
+    .sticky-nav a:focus {
+      background: var(--sky);
+      outline: 3px solid rgba(93,143,201,.25);
+    }
+
+    section {
+      margin: 24px 0;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid #dbe5f2;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--sky);
+      font-size: 1.5rem;
+      flex: 0 0 auto;
+    }
+
+    h2, h3 { color: var(--navy); line-height: 1.2; }
+    h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    h3 { margin: 0 0 8px; font-size: 1.25rem; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .mini-card {
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid #dbe5f2;
+      background: #ffffff;
+    }
+
+    .mint { background: var(--mint); }
+    .peach { background: var(--peach); }
+    .lavender { background: var(--lavender); }
+    .rose { background: var(--rose); }
+    .sky { background: var(--sky); }
+
+    .compare-card {
+      min-height: 100%;
+      border-left: 8px solid var(--blue);
+    }
+
+    .compare-card.operant {
+      border-left-color: var(--gold);
+    }
+
+    .big-word {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .cue {
+      font-weight: 800;
+      color: var(--navy);
+      background: rgba(246,198,91,.35);
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+
+    .flow {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .flow-step {
+      flex: 1 1 150px;
+      background: white;
+      border: 2px solid #dbe5f2;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 700;
+      min-height: 92px;
+      display: grid;
+      place-items: center;
+    }
+
+    .arrow {
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    button, select {
+      font: inherit;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      background: var(--navy);
+      color: white;
+      padding: 11px 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(31,53,86,.18);
+      margin: 4px;
+    }
+
+    .btn.secondary {
+      background: #ffffff;
+      color: var(--navy);
+      border: 2px solid #cbd9ea;
+      box-shadow: none;
+    }
+
+    .btn:hover, .btn:focus {
+      transform: translateY(-1px);
+      outline: 3px solid rgba(93,143,201,.25);
+    }
+
+    .scenario-box {
+      border-radius: 20px;
+      padding: 18px;
+      background: #ffffff;
+      border: 2px dashed #b8cae1;
+      margin-top: 14px;
+      min-height: 120px;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--soft);
+      border: 1px solid #dbe5f2;
+      font-weight: 700;
+    }
+
+    .feedback.good {
+      background: #e7f7ee;
+      border-color: #8ed0ad;
+      color: #174b32;
+    }
+
+    .feedback.try {
+      background: #fff5db;
+      border-color: #efd07a;
+      color: #5b4500;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .option-btn {
+      background: white;
+      color: var(--navy);
+      border: 2px solid #cbd9ea;
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .option-btn:hover,
+    .option-btn:focus {
+      background: var(--sky);
+      outline: 3px solid rgba(93,143,201,.25);
+    }
+
+    .term-bank {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .term-card {
+      border-radius: 16px;
+      padding: 14px;
+      background: white;
+      border: 2px solid #dbe5f2;
+      cursor: pointer;
+      min-height: 88px;
+    }
+
+    .term-card strong { color: var(--navy); }
+
+    .term-card.active {
+      border-color: var(--gold);
+      background: #fff9e9;
+    }
+
+    .definition-display {
+      margin-top: 14px;
+      background: var(--navy);
+      color: white;
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 90px;
+    }
+
+    .drag-area {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .drop-zone {
+      border: 3px dashed #b8cae1;
+      border-radius: 20px;
+      padding: 16px;
+      min-height: 230px;
+      background: #fbfdff;
+    }
+
+    .drop-zone h3 { margin-bottom: 10px; }
+
+    .chip {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 9px 12px;
+      background: white;
+      border: 2px solid #cbd9ea;
+      margin: 5px;
+      cursor: grab;
+      font-weight: 700;
+    }
+
+    .chip:active { cursor: grabbing; }
+
+    .drop-zone.over {
+      background: var(--sky);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      border-radius: 16px;
+      border: 2px solid #cbd9ea;
+      padding: 14px;
+      font: inherit;
+      resize: vertical;
+      background: #ffffff;
+    }
+
+    .progress-wrap {
+      margin-top: 18px;
+      background: rgba(255,255,255,.25);
+      border-radius: 999px;
+      overflow: hidden;
+      height: 16px;
+      border: 1px solid rgba(255,255,255,.45);
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: var(--gold);
+      transition: width .4s ease;
+    }
+
+    .score-badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--navy);
+      color: white;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 800;
+    }
+
+    details {
+      background: #ffffff;
+      border: 1px solid #dbe5f2;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 28px 12px;
+      color: #536174;
+      font-size: .95rem;
+    }
+
+    @media (max-width: 800px) {
+      .grid-2, .grid-3, .drag-area, .option-grid, .term-bank {
+        grid-template-columns: 1fr;
+      }
+
+      .sticky-nav {
+        border-radius: 22px;
+      }
+
+      .hero, .card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Learning by Association & Consequences</h1>
+      <p>This interactive guide helps you compare <strong>classical conditioning</strong> and <strong>operant conditioning</strong> using visual examples, quick checks, and low-pressure practice.</p>
+      <div class="pill-row" aria-label="Learning goals">
+        <span class="pill">👀 Notice patterns</span>
+        <span class="pill">🧠 Practice key terms</span>
+        <span class="pill">🎯 Apply examples</span>
+        <span class="pill">✨ Build confidence</span>
+      </div>
+      <div class="progress-wrap" aria-label="Activity progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <p id="progressText" style="margin-top:8px;font-size:.95rem;">Progress: 0 of 5 interactive sections explored</p>
+    </header>
+
+    <nav class="sticky-nav" aria-label="Page sections">
+      <a href="#big-picture">Big Picture</a>
+      <a href="#classical">Classical</a>
+      <a href="#operant">Operant</a>
+      <a href="#terms">Terms</a>
+      <a href="#sort">Sort</a>
+      <a href="#quiz">Practice</a>
+      <a href="#reflect">Reflection</a>
+    </nav>
+
+    <main>
+      <section id="big-picture" class="card">
+        <div class="section-title">
+          <div class="icon">🧭</div>
+          <h2>Big Picture: What Is Conditioning?</h2>
+        </div>
+        <p><strong>Conditioning</strong> is a type of learning where behavior changes because of experience. Psychologists use conditioning to explain how people and animals learn patterns, emotional responses, habits, routines, and reactions.</p>
+        <div class="grid-2">
+          <div class="mini-card compare-card sky">
+            <span class="big-word">Classical Conditioning</span>
+            <p><strong>Learning by association.</strong> A person or animal connects two things together.</p>
+            <p><span class="cue">Cue:</span> Something happens <em>before</em> a response.</p>
+          </div>
+          <div class="mini-card compare-card operant peach">
+            <span class="big-word">Operant Conditioning</span>
+            <p><strong>Learning by consequences.</strong> A behavior becomes more or less likely depending on what follows it.</p>
+            <p><span class="cue">Cue:</span> Something happens <em>after</em> a behavior.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="classical" class="card">
+        <div class="section-title">
+          <div class="icon">🔔</div>
+          <h2>Classical Conditioning: Learning by Association</h2>
+        </div>
+        <p>Classical conditioning happens when a neutral stimulus becomes connected with a natural response. The classic example is Pavlov's dogs learning to salivate when they heard a bell because the bell had been repeatedly paired with food.</p>
+
+        <div class="mini-card sky" style="margin-bottom:18px;">
+          <h3>Build Pavlov's Sequence</h3>
+          <p>Click through the steps to see how the dog learns that the bell predicts food.</p>
+          <div class="scenario-box" style="text-align:center; background:linear-gradient(180deg,#ffffff,#f4f9ff);">
+            <div id="pavlovStage" style="font-size:4rem; line-height:1.1; margin-bottom:10px;" aria-live="polite">🐕 &nbsp;🥣</div>
+            <h3 id="pavlovTitle">Step 1: Food causes salivation</h3>
+            <p id="pavlovText">The food bowl naturally causes the dog to salivate. The dog does not have to learn this response.</p>
+            <div class="flow" aria-label="Pavlov interactive stage labels">
+              <div class="flow-step mint" id="stageOne">🥣 Food<br><small>Unconditioned stimulus</small></div>
+              <div class="flow-step lavender" id="stageTwo">🔔 + 🥣 Bell + Food<br><small>Pairing</small></div>
+              <div class="flow-step sky" id="stageThree">🔔 Bell Alone<br><small>Conditioned stimulus</small></div>
+            </div>
+            <button class="btn" onclick="nextPavlovStep()">Next Step</button>
+            <button class="btn secondary" onclick="resetPavlovStep()">Start Over</button>
+          </div>
+        </div>
+
+        <div class="flow" aria-label="Classical conditioning flow chart">
+          <div class="flow-step mint">Food<br><small>naturally causes salivation</small></div>
+          <div class="arrow">➜</div>
+          <div class="flow-step lavender">Bell + Food<br><small>paired together</small></div>
+          <div class="arrow">➜</div>
+          <div class="flow-step sky">Bell Alone<br><small>now causes salivation</small></div>
+        </div>
+
+        <details>
+          <summary>Student-friendly example: Test anxiety</summary>
+          <p>A student may feel calm at first. After several stressful testing experiences, the test room itself may start to trigger anxiety. The room became associated with stress.</p>
+        </details>
+      </section>
+
+      <section id="operant" class="card">
+        <div class="section-title">
+          <div class="icon">🎮</div>
+          <h2>Operant Conditioning: Learning by Consequences</h2>
+        </div>
+        <p>Operant conditioning happens when consequences shape behavior. Behaviors followed by reinforcement are more likely to continue. Behaviors followed by punishment are less likely to continue.</p>
+
+        <div class="grid-2">
+          <div class="mini-card mint">
+            <h3>Reinforcement increases behavior</h3>
+            <p>It makes a behavior more likely to happen again.</p>
+          </div>
+          <div class="mini-card rose">
+            <h3>Punishment decreases behavior</h3>
+            <p>It makes a behavior less likely to happen again.</p>
+          </div>
+          <div class="mini-card sky">
+            <h3>Positive means add something</h3>
+            <p>Something is added after the behavior.</p>
+          </div>
+          <div class="mini-card peach">
+            <h3>Negative means remove something</h3>
+            <p>Something is taken away after the behavior.</p>
+          </div>
+        </div>
+
+        <div class="scenario-box" id="operantScenario">
+          Click a button below to see an example.
+        </div>
+        <button class="btn" onclick="showOperantExample('positiveReinforcement')">Positive Reinforcement</button>
+        <button class="btn" onclick="showOperantExample('negativeReinforcement')">Negative Reinforcement</button>
+        <button class="btn" onclick="showOperantExample('positivePunishment')">Positive Punishment</button>
+        <button class="btn" onclick="showOperantExample('negativePunishment')">Negative Punishment</button>
+      </section>
+
+      <section id="terms" class="card">
+        <div class="section-title">
+          <div class="icon">🧩</div>
+          <h2>Click-to-Learn Key Terms</h2>
+        </div>
+        <p>Click each term to reveal a student-friendly definition. This is a quick way to review before completing the practice questions.</p>
+        <div class="term-bank">
+          <button class="term-card" onclick="showTerm(this,'neutral')"><strong>Neutral Stimulus</strong><br>Before learning</button>
+          <button class="term-card" onclick="showTerm(this,'unconditioned')"><strong>Unconditioned Response</strong><br>Natural reaction</button>
+          <button class="term-card" onclick="showTerm(this,'conditioned')"><strong>Conditioned Response</strong><br>Learned reaction</button>
+          <button class="term-card" onclick="showTerm(this,'reinforcement')"><strong>Reinforcement</strong><br>Increases behavior</button>
+          <button class="term-card" onclick="showTerm(this,'punishment')"><strong>Punishment</strong><br>Decreases behavior</button>
+          <button class="term-card" onclick="showTerm(this,'extinction')"><strong>Extinction</strong><br>Response fades</button>
+          <button class="term-card" onclick="showTerm(this,'generalization')"><strong>Generalization</strong><br>Similar cues</button>
+          <button class="term-card" onclick="showTerm(this,'shaping')"><strong>Shaping</strong><br>Small steps</button>
+        </div>
+        <div class="definition-display" id="definitionDisplay">Select a term to see the definition here.</div>
+      </section>
+
+      <section id="sort" class="card">
+        <div class="section-title">
+          <div class="icon">📦</div>
+          <h2>Sort the Examples</h2>
+        </div>
+        <p>Drag each example into the best category. This activity helps you separate association-based learning from consequence-based learning.</p>
+
+        <div class="mini-card lavender" id="chipBank" aria-label="Examples to sort">
+          <span class="chip" draggable="true" data-answer="classical">A dog hears thunder and begins to shake</span>
+          <span class="chip" draggable="true" data-answer="operant">A child gets praise for cleaning their room</span>
+          <span class="chip" draggable="true" data-answer="classical">A song reminds someone of a breakup and makes them sad</span>
+          <span class="chip" draggable="true" data-answer="operant">A teen loses phone privileges after breaking curfew</span>
+          <span class="chip" draggable="true" data-answer="operant">A student studies more after earning bonus points</span>
+          <span class="chip" draggable="true" data-answer="classical">The smell of a dentist office causes nervousness</span>
+        </div>
+
+        <div class="drag-area">
+          <div class="drop-zone" data-zone="classical">
+            <h3>Classical Conditioning</h3>
+            <p>Association happens before the response.</p>
+          </div>
+          <div class="drop-zone" data-zone="operant">
+            <h3>Operant Conditioning</h3>
+            <p>Consequences happen after the behavior.</p>
+          </div>
+        </div>
+        <button class="btn" onclick="checkSort()">Check Sort</button>
+        <button class="btn secondary" onclick="resetSort()">Reset Sort</button>
+        <div class="feedback" id="sortFeedback">Sort the examples, then check your work.</div>
+      </section>
+
+      <section id="quiz" class="card">
+        <div class="section-title">
+          <div class="icon">✅</div>
+          <h2>Quick Practice Check</h2>
+        </div>
+        <p>Choose the best answer. You can retry without penalty.</p>
+        <div class="scenario-box" id="quizQuestion"></div>
+        <div class="option-grid" id="quizOptions"></div>
+        <div class="feedback" id="quizFeedback">Select an answer to begin.</div>
+        <span class="score-badge" id="quizScore">Score: 0 / 0</span><br>
+        <button class="btn" onclick="nextQuestion()">Next Question</button>
+        <button class="btn secondary" onclick="resetQuiz()">Restart Practice</button>
+      </section>
+
+      <section id="reflect" class="card">
+        <div class="section-title">
+          <div class="icon">✍️</div>
+          <h2>Reflection: Apply It to Real Life</h2>
+        </div>
+        <p>Use this space to think through examples. Nothing is submitted from this page. Copy your response into Canvas if your instructor asks you to turn it in.</p>
+        <label for="reflection1"><strong>1. Describe one example of classical conditioning from everyday life.</strong></label>
+        <textarea id="reflection1" placeholder="Example: A sound, smell, place, song, or object that triggers a learned emotional response..."></textarea>
+        <label for="reflection2"><strong>2. Describe one example of operant conditioning from school, work, family, sports, or social media.</strong></label>
+        <textarea id="reflection2" placeholder="Example: A behavior that increased or decreased because of praise, points, consequences, privileges, or removal of something unpleasant..."></textarea>
+        <button class="btn" onclick="copyReflection()">Copy My Reflection</button>
+        <button class="btn secondary" onclick="clearReflection()">Clear Reflection</button>
+        <div class="feedback" id="copyFeedback">Reflection text stays on your screen only.</div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      Interactive learning guide for psychology/sociology course use. Designed for visual and ADHD-friendly review in Canvas.
+    </footer>
+  </div>
+
+  <script>
+    const explored = new Set();
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+
+    function markExplored(section) {
+      explored.add(section);
+      const percent = Math.min((explored.size / 5) * 100, 100);
+      progressBar.style.width = percent + '%';
+      progressText.textContent = `Progress: ${explored.size} of 5 interactive sections explored`;
+    }
+
+    const pavlovSteps = [
+      {
+        image: '🐕 &nbsp;🥣',
+        title: 'Step 1: Food causes salivation',
+        text: 'The food bowl naturally causes the dog to salivate. The dog does not have to learn this response.',
+        active: 'stageOne'
+      },
+      {
+        image: '🐕 &nbsp;🔔 + 🥣 &nbsp;💧',
+        title: 'Step 2: Bell and food are paired',
+        text: 'The bell is repeatedly presented with the food. The dog begins connecting the bell with the food.',
+        active: 'stageTwo'
+      },
+      {
+        image: '🐕 &nbsp;🔔 &nbsp;💧',
+        title: 'Step 3: Bell alone causes salivation',
+        text: 'Now the bell alone can cause salivation because the dog has learned the association.',
+        active: 'stageThree'
+      }
+    ];
+
+    let pavlovIndex = 0;
+
+    function updatePavlovStep() {
+      const step = pavlovSteps[pavlovIndex];
+      document.getElementById('pavlovStage').innerHTML = step.image;
+      document.getElementById('pavlovTitle').textContent = step.title;
+      document.getElementById('pavlovText').textContent = step.text;
+      ['stageOne', 'stageTwo', 'stageThree'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.borderColor = '#dbe5f2';
+        if (el) el.style.transform = 'scale(1)';
+      });
+      const active = document.getElementById(step.active);
+      if (active) {
+        active.style.borderColor = '#f6c65b';
+        active.style.transform = 'scale(1.03)';
+      }
+      markExplored('classical');
+    }
+
+    function nextPavlovStep() {
+      pavlovIndex = (pavlovIndex + 1) % pavlovSteps.length;
+      updatePavlovStep();
+    }
+
+    function resetPavlovStep() {
+      pavlovIndex = 0;
+      updatePavlovStep();
+    }
+
+    const operantExamples = {
+      positiveReinforcement: '<strong>Positive Reinforcement:</strong> A student answers a question and the instructor praises the response. Praise is added, and participation may increase.',
+      negativeReinforcement: '<strong>Negative Reinforcement:</strong> A car beeps until the driver buckles the seatbelt. The annoying beep is removed, and buckling up may increase.',
+      positivePunishment: '<strong>Positive Punishment:</strong> A student receives an added penalty after plagiarizing. A consequence is added, and plagiarism may decrease.',
+      negativePunishment: '<strong>Negative Punishment:</strong> A teen loses phone privileges after breaking a rule. Something valued is removed, and rule-breaking may decrease.'
+    };
+
+    function showOperantExample(type) {
+      document.getElementById('operantScenario').innerHTML = operantExamples[type];
+      markExplored('operant');
+    }
+
+    const terms = {
+      neutral: '<strong>Neutral Stimulus:</strong> Something that does not naturally cause a specific response before learning occurs. Example: a bell before it is paired with food.',
+      unconditioned: '<strong>Unconditioned Response:</strong> A natural, automatic reaction that does not have to be learned. Example: salivating when food is presented.',
+      conditioned: '<strong>Conditioned Response:</strong> A learned response to a stimulus that used to be neutral. Example: feeling nervous when entering a test room after stressful testing experiences.',
+      reinforcement: '<strong>Reinforcement:</strong> A consequence that increases the chance a behavior will happen again.',
+      punishment: '<strong>Punishment:</strong> A consequence that decreases the chance a behavior will happen again.',
+      extinction: '<strong>Extinction:</strong> When a learned response weakens or disappears because the association or reinforcement stops.',
+      generalization: '<strong>Generalization:</strong> When a learned response spreads to similar cues. Example: fear of one dog becoming fear of many dogs.',
+      shaping: '<strong>Shaping:</strong> Reinforcing small steps that gradually move someone toward a desired behavior.'
+    };
+
+    function showTerm(button, term) {
+      document.querySelectorAll('.term-card').forEach(card => card.classList.remove('active'));
+      button.classList.add('active');
+      document.getElementById('definitionDisplay').innerHTML = terms[term];
+      markExplored('terms');
+    }
+
+    let draggedChip = null;
+
+    function initDrag() {
+      document.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('dragstart', () => {
+          draggedChip = chip;
+          setTimeout(() => chip.style.opacity = '.45', 0);
+        });
+        chip.addEventListener('dragend', () => {
+          chip.style.opacity = '1';
+        });
+      });
+
+      document.querySelectorAll('.drop-zone, #chipBank').forEach(zone => {
+        zone.addEventListener('dragover', e => {
+          e.preventDefault();
+          zone.classList.add('over');
+        });
+        zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+        zone.addEventListener('drop', e => {
+          e.preventDefault();
+          zone.classList.remove('over');
+          if (draggedChip) zone.appendChild(draggedChip);
+        });
+      });
+    }
+
+    function checkSort() {
+      let correct = 0;
+      let total = 0;
+      document.querySelectorAll('.drop-zone').forEach(zone => {
+        const zoneName = zone.dataset.zone;
+        zone.querySelectorAll('.chip').forEach(chip => {
+          total++;
+          if (chip.dataset.answer === zoneName) correct++;
+        });
+      });
+      const feedback = document.getElementById('sortFeedback');
+      if (total < 6) {
+        feedback.className = 'feedback try';
+        feedback.textContent = 'Keep going — place all six examples before checking.';
+        return;
+      }
+      if (correct === 6) {
+        feedback.className = 'feedback good';
+        feedback.textContent = 'Excellent! You sorted all six examples correctly.';
+      } else {
+        feedback.className = 'feedback try';
+        feedback.textContent = `You sorted ${correct} out of 6 correctly. Hint: classical = association before response; operant = consequence after behavior.`;
+      }
+      markExplored('sort');
+    }
+
+    function resetSort() {
+      const bank = document.getElementById('chipBank');
+      document.querySelectorAll('.chip').forEach(chip => bank.appendChild(chip));
+      const feedback = document.getElementById('sortFeedback');
+      feedback.className = 'feedback';
+      feedback.textContent = 'Sort the examples, then check your work.';
+    }
+
+    const quiz = [
+      {
+        q: 'A student feels anxious when hearing the school bell because it reminds them of a stressful exam period. What type of conditioning is this?',
+        options: ['Classical conditioning', 'Operant conditioning', 'Positive punishment', 'Negative reinforcement'],
+        answer: 0,
+        explain: 'Correct. The bell became associated with stress, so this is classical conditioning.'
+      },
+      {
+        q: 'A child receives extra screen time after finishing chores, so the child completes chores more often. What is this?',
+        options: ['Positive reinforcement', 'Negative punishment', 'Extinction', 'Generalization'],
+        answer: 0,
+        explain: 'Correct. Something desirable was added, and the behavior increased.'
+      },
+      {
+        q: 'A teen loses car privileges after repeatedly missing curfew. What is this?',
+        options: ['Positive reinforcement', 'Negative reinforcement', 'Positive punishment', 'Negative punishment'],
+        answer: 3,
+        explain: 'Correct. Something valued was removed to decrease behavior.'
+      },
+      {
+        q: 'A person stops checking an app as often after notifications stop giving interesting updates. What process might this show?',
+        options: ['Shaping', 'Extinction', 'Conditioned stimulus', 'Generalization'],
+        answer: 1,
+        explain: 'Correct. A behavior may fade when reinforcement stops.'
+      },
+      {
+        q: 'A person learns to relax when hearing ocean sounds because they repeatedly used ocean sounds while calming down. What type of conditioning is most likely involved?',
+        options: ['Classical conditioning', 'Negative punishment', 'Positive punishment', 'Shaping'],
+        answer: 0,
+        explain: 'Correct. The sound became associated with relaxation.'
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let answered = 0;
+
+    function loadQuestion() {
+      const item = quiz[current];
+      document.getElementById('quizQuestion').textContent = item.q;
+      const optionBox = document.getElementById('quizOptions');
+      optionBox.innerHTML = '';
+      item.options.forEach((option, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = option;
+        btn.onclick = () => answerQuestion(index);
+        optionBox.appendChild(btn);
+      });
+      document.getElementById('quizFeedback').className = 'feedback';
+      document.getElementById('quizFeedback').textContent = 'Choose the best answer.';
+    }
+
+    function answerQuestion(index) {
+      const item = quiz[current];
+      const feedback = document.getElementById('quizFeedback');
+      if (index === item.answer) {
+        score++;
+        feedback.className = 'feedback good';
+        feedback.textContent = item.explain;
+      } else {
+        feedback.className = 'feedback try';
+        feedback.textContent = 'Not quite. Try using the cue: association before response = classical; consequence after behavior = operant.';
+      }
+      answered++;
+      document.getElementById('quizScore').textContent = `Score: ${score} / ${answered}`;
+      markExplored('quiz');
+    }
+
+    function nextQuestion() {
+      current = (current + 1) % quiz.length;
+      loadQuestion();
+    }
+
+    function resetQuiz() {
+      current = 0;
+      score = 0;
+      answered = 0;
+      document.getElementById('quizScore').textContent = 'Score: 0 / 0';
+      loadQuestion();
+    }
+
+    function copyReflection() {
+      const text = `Classical Conditioning Example:\n${document.getElementById('reflection1').value}\n\nOperant Conditioning Example:\n${document.getElementById('reflection2').value}`;
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById('copyFeedback').className = 'feedback good';
+        document.getElementById('copyFeedback').textContent = 'Copied! You can now paste your reflection into Canvas.';
+      }).catch(() => {
+        document.getElementById('copyFeedback').className = 'feedback try';
+        document.getElementById('copyFeedback').textContent = 'Copy did not work in this browser. You can highlight your text and copy it manually.';
+      });
+      markExplored('reflect');
+    }
+
+    function clearReflection() {
+      document.getElementById('reflection1').value = '';
+      document.getElementById('reflection2').value = '';
+      document.getElementById('copyFeedback').className = 'feedback';
+      document.getElementById('copyFeedback').textContent = 'Reflection text stays on your screen only.';
+    }
+
+    initDrag();
+    loadQuestion();
+  </script>
+</body>
+</html>
